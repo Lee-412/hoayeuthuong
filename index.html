@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hoa Yêu Thương – Tiệm hoa Hà Nội</title>
+    <style>
+        :root {
+            --bg: #f7f0e9;
+            --bg-alt: #ffffff;
+            --accent: #f3a5b8;
+            --accent-soft: #ffe4ec;
+            --text: #222222;
+            --muted: #777777;
+            --border: rgba(0, 0, 0, 0.08);
+            --radius-lg: 20px;
+            --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+                Roboto, sans-serif;
+            background: radial-gradient(circle at top, #fdf7f2 0, #f7f0e9 55%, #f3eadf 100%);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* HEADER */
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(247, 240, 233, 0.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        .site-header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.25rem;
+            padding: 0.75rem 1.5rem;
+        }
+
+        .logo {
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-size: 0.95rem;
+        }
+
+        .logo span {
+            display: block;
+            font-weight: 400;
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.9rem;
+            justify-content: center;
+            flex: 1;
+        }
+
+        .main-nav a {
+            padding: 0.3rem 0.6rem;
+            border-radius: 999px;
+            position: relative;
+            white-space: nowrap;
+        }
+
+        .main-nav a::after {
+            content: "";
+            position: absolute;
+            left: 0.9rem;
+            bottom: 0.1rem;
+            width: 0;
+            height: 1px;
+            background: #111;
+            transition: width 0.2s ease;
+        }
+
+        .main-nav a:hover::after {
+            width: 14px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        .primary-btn,
+        .ghost-btn {
+            border-radius: 999px;
+            padding: 0.45rem 0.9rem;
+            font-size: 0.85rem;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.2s ease,
+                opacity 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.3rem;
+            white-space: nowrap;
+        }
+
+        .primary-btn {
+            background: #111111;
+            color: #ffffff;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .ghost-btn {
+            background: transparent;
+            border: 1px solid rgba(0, 0, 0, 0.14);
+            color: #111111;
+        }
+
+        .ghost-btn:hover {
+            background: rgba(0, 0, 0, 0.04);
+        }
+
+        .admin-badge {
+            display: none;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.78rem;
+            padding: 0.25rem 0.6rem;
+            border-radius: 999px;
+            background: #111111;
+            color: #ffffff;
+        }
+
+        .admin-badge .link-btn {
+            border: none;
+            background: transparent;
+            color: inherit;
+            cursor: pointer;
+            padding: 0;
+            font-size: 0.78rem;
+            text-decoration: underline;
+        }
+
+        /* HERO + SLIDER */
+
+        .section {
+            padding: 2.8rem 0;
+        }
+
+        .hero {
+            padding-top: 2.2rem;
+            padding-bottom: 2.2rem;
+        }
+
+        .hero-inner {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .hero-kicker {
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            font-size: 0.7rem;
+            color: var(--muted);
+            margin-bottom: 0.75rem;
+        }
+
+        .hero-title {
+            font-size: 2.3rem;
+            line-height: 1.1;
+            margin: 0 0 1rem;
+        }
+
+        .hero-title span {
+            background: linear-gradient(120deg, #f3a5b8, #f4c38d);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            color: var(--muted);
+            max-width: 28rem;
+            margin-bottom: 1.4rem;
+            font-size: 0.95rem;
+        }
+
+        .hero-highlights {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-top: 0.5rem;
+        }
+
+        .hero-chip {
+            padding: 0.35rem 0.7rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+        }
+
+        .hero-cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            align-items: center;
+        }
+
+        .hero-cta-note {
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        .hero-slider {
+            position: relative;
+            background: var(--bg-alt);
+            border-radius: 24px;
+            padding: 0.8rem;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .hero-slide {
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero-slide img {
+            width: 100%;
+            height: 100%;
+            max-height: 380px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+
+        .hero-slider:hover .hero-slide img {
+            transform: scale(1.02);
+        }
+
+        .hero-slide-info {
+            position: absolute;
+            inset: auto 0 0 0;
+            padding: 1rem 1.2rem 1.1rem;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent);
+            color: #ffffff;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.2rem 0.7rem;
+            font-size: 0.7rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(4px);
+            margin-bottom: 0.4rem;
+        }
+
+        .hero-slide-title {
+            margin: 0 0 0.25rem;
+            font-size: 1.1rem;
+        }
+
+        .hero-slide-subtitle {
+            margin: 0;
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.96);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            padding-bottom: 2px;
+        }
+
+        .slider-arrow.left {
+            left: 14px;
+        }
+
+        .slider-arrow.right {
+            right: 14px;
+        }
+
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            gap: 0.4rem;
+            padding: 0.75rem 0.25rem 0.1rem;
+        }
+
+        .slider-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 999px;
+            background: rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+            transition: width 0.2s ease, background 0.2s ease;
+        }
+
+        .slider-dot.active {
+            width: 18px;
+            background: #111111;
+        }
+
+        /* SECTION COMMON */
+
+        .section-header {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-header h2 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .section-header p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.9rem;
+            max-width: 32rem;
+        }
+
+        .section-muted {
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        /* FLOWER GRID */
+
+        .flower-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.4rem;
+        }
+
+        .flower-card {
+            background: var(--bg-alt);
+            border-radius: 18px;
+            padding: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .flower-card-img {
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            aspect-ratio: 4 / 3;
+            background: #eeeeee;
+        }
+
+        .flower-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .flower-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .flower-badge {
+            position: absolute;
+            left: 0.75rem;
+            top: 0.75rem;
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 999px;
+            padding: 0.2rem 0.6rem;
+            font-size: 0.7rem;
+        }
+
+        .flower-body h3 {
+            margin: 0 0 0.25rem;
+            font-size: 1rem;
+        }
+
+        .flower-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 0.45rem;
+            font-size: 0.86rem;
+        }
+
+        .flower-price {
+            font-weight: 600;
+        }
+
+        .flower-tag {
+            padding: 0.2rem 0.55rem;
+            border-radius: 999px;
+            background: var(--bg);
+            font-size: 0.78rem;
+            white-space: nowrap;
+        }
+
+        .flower-description {
+            font-size: 0.82rem;
+            color: var(--muted);
+            margin: 0 0 0.5rem;
+        }
+
+        .card-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 0.55rem;
+            margin-top: auto;
+        }
+
+        .card-actions button {
+            flex: 1;
+            border-radius: 999px;
+            padding: 0.45rem 0.7rem;
+            font-size: 0.8rem;
+            border: none;
+            cursor: pointer;
+        }
+
+        .secondary-btn {
+            background: rgba(0, 0, 0, 0.04);
+        }
+
+        .secondary-btn:hover {
+            background: rgba(0, 0, 0, 0.08);
+        }
+
+        .outline-btn {
+            background: transparent;
+            border: 1px solid rgba(0, 0, 0, 0.12);
+        }
+
+        .outline-btn:hover {
+            border-color: rgba(0, 0, 0, 0.2);
+            background: rgba(0, 0, 0, 0.02);
+        }
+
+        /* DETAIL SECTION */
+
+        .detail-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+            gap: 2rem;
+            align-items: flex-start;
+        }
+
+        .detail-title {
+            margin: 0 0 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .detail-description {
+            margin: 0 0 0.8rem;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .detail-info-list {
+            list-style: none;
+            padding: 0;
+            margin: 0.6rem 0 0;
+            font-size: 0.87rem;
+            color: var(--muted);
+        }
+
+        .detail-info-list li {
+            margin-bottom: 0.25rem;
+        }
+
+        .detail-image-wrap {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            background: #eeeeee;
+        }
+
+        .detail-image-wrap img {
+            width: 100%;
+            height: 100%;
+            max-height: 360px;
+            object-fit: cover;
+        }
+
+        .detail-cta {
+            margin-top: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .detail-price {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* ADMIN PANEL */
+
+        .admin-panel {
+            border-top: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        .admin-form {
+            background: var(--bg-alt);
+            border-radius: 20px;
+            padding: 1.3rem 1.5rem;
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            font-size: 0.85rem;
+        }
+
+        .field label {
+            font-weight: 500;
+        }
+
+        .field input,
+        .field textarea {
+            border-radius: 12px;
+            border: 1px solid rgba(0, 0, 0, 0.12);
+            padding: 0.55rem 0.7rem;
+            font: inherit;
+            background: #faf6f0;
+        }
+
+        .field input:focus,
+        .field textarea:focus {
+            outline: none;
+            border-color: #111111;
+            background: #ffffff;
+        }
+
+        /* ABOUT + CONTACT */
+
+        .about-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+            gap: 2rem;
+            align-items: flex-start;
+        }
+
+        .about-list {
+            list-style: none;
+            padding: 0;
+            margin: 0.8rem 0 0;
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+
+        .about-list li {
+            margin-bottom: 0.4rem;
+        }
+
+        .about-box {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 18px;
+            padding: 1rem 1.2rem;
+            box-shadow: var(--shadow-soft);
+            font-size: 0.86rem;
+        }
+
+        .about-box h3 {
+            margin: 0 0 0.5rem;
+            font-size: 1rem;
+        }
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+            gap: 2rem;
+            align-items: flex-start;
+        }
+
+        .contact-channels {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            font-size: 0.88rem;
+        }
+
+        .contact-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.3rem 0.7rem;
+            border-radius: 999px;
+            border: 1px dashed rgba(0, 0, 0, 0.12);
+            background: #fffaf8;
+            font-size: 0.78rem;
+            margin-top: 0.4rem;
+        }
+
+        .contact-form {
+            background: var(--bg-alt);
+            border-radius: 18px;
+            padding: 1rem 1.2rem;
+            box-shadow: var(--shadow-soft);
+            font-size: 0.86rem;
+        }
+
+        .contact-form h3 {
+            margin: 0 0 0.6rem;
+            font-size: 1rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.8rem;
+        }
+
+        .contact-form .field {
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-form button {
+            margin-top: 0.6rem;
+        }
+
+        /* FOOTER */
+
+        footer {
+            border-top: 1px solid rgba(0, 0, 0, 0.06);
+            padding: 1rem 0 1.4rem;
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* LOGIN MODAL */
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 80;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(8px);
+        }
+
+        .modal-content {
+            position: relative;
+            background: var(--bg-alt);
+            border-radius: 20px;
+            padding: 1.4rem 1.6rem 1.2rem;
+            width: 100%;
+            max-width: 360px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.32);
+            z-index: 1;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .modal-title {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            border: none;
+            background: transparent;
+            font-size: 1.3rem;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .modal-body {
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+
+        .login-error {
+            color: #c53030;
+            font-size: 0.8rem;
+            display: none;
+        }
+
+        /* CHAT WIDGET */
+
+        .chat-widget {
+            position: fixed;
+            right: 1.25rem;
+            bottom: 1.25rem;
+            z-index: 70;
+        }
+
+        .chat-toggle {
+            border: none;
+            border-radius: 999px;
+            padding: 0.65rem 1.1rem;
+            font-size: 0.85rem;
+            background: #111111;
+            color: #ffffff;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
+            cursor: pointer;
+        }
+
+        .chat-panel {
+            position: absolute;
+            right: 0;
+            bottom: 3.1rem;
+            width: 260px;
+            background: #111111;
+            color: #ffffff;
+            border-radius: 22px;
+            padding: 0.9rem 1rem 1rem;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+            transform-origin: bottom right;
+            transform: scale(0.95);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .chat-panel.active {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+
+        .chat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.55rem;
+            font-size: 0.85rem;
+        }
+
+        .chat-close {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 1.1rem;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .chat-panel p {
+            margin: 0.1rem 0 0.7rem;
+            font-size: 0.78rem;
+            opacity: 0.85;
+        }
+
+        .chat-link {
+            display: block;
+            width: 100%;
+            margin-bottom: 0.4rem;
+            padding: 0.4rem 0.6rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            text-align: center;
+            border: none;
+            cursor: pointer;
+        }
+
+        .chat-link.btn-zalo {
+            background: #00aef0;
+            color: #ffffff;
+        }
+
+        .chat-link.btn-fb {
+            background: #1877f2;
+            color: #ffffff;
+        }
+
+        .chat-link.btn-tiktok {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: #ffffff;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1024px) {
+            .hero-inner {
+                grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+                gap: 2rem;
+            }
+
+            .about-layout,
+            .contact-layout,
+            .detail-layout {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-slider {
+                order: -1;
+            }
+
+            .flower-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .about-layout,
+            .contact-layout,
+            .detail-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .site-header-inner {
+                padding-inline: 1.1rem;
+            }
+
+            .main-nav {
+                display: none;
+            }
+
+            .admin-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                font-size: 15px;
+            }
+
+            .container {
+                padding-inline: 1.1rem;
+            }
+
+            .hero-title {
+                font-size: 1.8rem;
+            }
+
+            .section {
+                padding-block: 2.1rem;
+            }
+
+            .flower-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chat-widget {
+                right: 0.8rem;
+                bottom: 0.8rem;
+            }
+
+            .modal-content {
+                margin-inline: 1.1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="site-header-inner container">
+            <div class="logo">
+                Hoa Yêu Thương
+                <span>Hà Nội</span>
+            </div>
+
+            <nav class="main-nav">
+                <a href="#hero">Trang chủ</a>
+                <a href="#collection">Bộ sưu tập</a>
+                <a href="#about">Giới thiệu</a>
+                <a href="#contact">Liên hệ</a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="primary-btn" type="button" onclick="scrollToContact()">Đặt hoa ngay</button>
+                <button id="loginButton" class="ghost-btn" type="button" onclick="openLoginModal()">
+                    Admin
+                </button>
+                <div id="adminBadge" class="admin-badge">
+                    <span>Admin</span>
+                    <button class="link-btn" type="button" onclick="logoutAdmin()">Đăng xuất</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO + SLIDER -->
+    <section id="hero" class="hero section">
+        <div class="container hero-inner">
+            <div>
+                <div class="hero-kicker">Flower studio • Hà Nội</div>
+                <h1 class="hero-title">
+                    Bó hoa tinh tế <span>gói trọn yêu thương</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Thiết kế hoa theo phong cách nhẹ nhàng, trẻ trung. Phù hợp sinh nhật, tốt nghiệp,
+                    kỷ niệm và mọi khoảnh khắc bạn muốn nói “cảm ơn” hay “xin lỗi”.
+                </p>
+                <div class="hero-cta-row" style="margin-bottom: 0.9rem">
+                    <button class="primary-btn" type="button" onclick="scrollToCollection()">
+                        Xem bộ sưu tập
+                    </button>
+                    <button class="ghost-btn" type="button" onclick="scrollToContact()">
+                        Tư vấn trong 5 phút
+                    </button>
+                </div>
+                <div class="hero-highlights">
+                    <div class="hero-chip">Giao nhanh nội thành Hà Nội</div>
+                    <div class="hero-chip">Hoa giống hình 80–90%</div>
+                    <div class="hero-chip">Tư vấn mix hoa theo budget</div>
+                </div>
+            </div>
+
+            <div class="hero-slider">
+                <div class="hero-slide">
+                    <img id="heroSlideImage"
+                        src="https://flowercorner.b-cdn.net/image/cache/catalog/products/Autumn_2024/sunny-days.jpg.webp"
+                        alt="Bó hoa nổi bật" />
+                    <div class="hero-slide-info">
+                        <div class="hero-badge" id="heroSlideBadge">Best seller</div>
+                        <h3 class="hero-slide-title" id="heroSlideTitle">Sunny Days</h3>
+                        <p class="hero-slide-subtitle" id="heroSlideSubtitle">
+                            Hướng dương & baby – mang năng lượng tích cực cho ngày mới.
+                        </p>
+                    </div>
+                </div>
+                <button class="slider-arrow left" type="button" onclick="changeSlide(-1)">‹</button>
+                <button class="slider-arrow right" type="button" onclick="changeSlide(1)">›</button>
+                <div class="slider-dots" id="sliderDots"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COLLECTION -->
+    <section id="collection" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Bộ sưu tập hoa Hà Nội</h2>
+                <p>Chọn nhanh một mẫu hoa phù hợp, hoặc dùng làm gợi ý bố cục cho khách tự đặt theo yêu cầu.</p>
+            </div>
+            <div id="flowerGrid" class="flower-grid"></div>
+        </div>
+    </section>
+
+    <!-- DETAIL -->
+    <section id="detail" class="section section-muted">
+        <div class="container detail-layout">
+            <div>
+                <h2 id="detailName" class="detail-title">Chọn một bó hoa để xem chi tiết</h2>
+                <p id="detailDescription" class="detail-description">
+                    Bấm “Xem chi tiết” ở bất kỳ mẫu hoa nào trong bộ sưu tập để xem mô tả, tông màu
+                    và những dịp tặng phù hợp.
+                </p>
+                <ul id="detailInfo" class="detail-info-list"></ul>
+            </div>
+            <div>
+                <div class="detail-image-wrap">
+                    <img id="detailImage"
+                        src="https://flowercorner.b-cdn.net/image/cache/catalog/products/Autumn_2024/sunny-days.jpg.webp"
+                        alt="Chi tiết bó hoa" />
+                </div>
+                <div class="detail-cta">
+                    <span id="detailPrice" class="detail-price"></span>
+                    <button class="primary-btn" type="button" onclick="scrollToContact()">
+                        Đặt hoa qua Zalo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ADMIN (CHỈ HIỆN KHI ĐĂNG NHẬP) -->
+    <section id="adminPanel" class="section admin-panel" style="display: none">
+        <div class="container">
+            <div class="section-header">
+                <h2>Khu vực quản trị mẫu hoa</h2>
+                <p>Thêm bớt mẫu hoa dùng cho landing, đổi ảnh & giá chỉ trong vài giây.</p>
+            </div>
+
+            <form id="flowerForm" class="admin-form">
+                <div class="admin-grid">
+                    <div class="field">
+                        <label for="flowerName">Tên mẫu hoa *</label>
+                        <input id="flowerName" type="text" required />
+                    </div>
+                    <div class="field">
+                        <label for="flowerPrice">Giá hiển thị *</label>
+                        <input id="flowerPrice" type="text" placeholder="Ví dụ: 550.000đ" required />
+                    </div>
+                    <div class="field">
+                        <label for="flowerTag">Loại / dịp tặng</label>
+                        <input id="flowerTag" type="text" placeholder="Sinh nhật, Tốt nghiệp..." />
+                    </div>
+                    <div class="field">
+                        <label for="flowerImage">Link ảnh (URL) *</label>
+                        <input id="flowerImage" type="url" placeholder="https://flowercorner.b-cdn.net/..." required />
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="flowerDescription">Mô tả ngắn</label>
+                    <textarea id="flowerDescription" rows="2"
+                        placeholder="Tông màu, cảm xúc, gợi ý dịp tặng..."></textarea>
+                </div>
+                <button class="primary-btn" type="submit">Thêm mẫu hoa vào bộ sưu tập</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+        <div class="container about-layout">
+            <div>
+                <div class="section-header" style="margin-bottom: 0.9rem">
+                    <h2>Hoa Yêu Thương – tiệm hoa nhỏ, gu nhẹ nhàng</h2>
+                    <p>
+                        Tập trung vào các tone pastel tinh tế cho sinh nhật, tốt nghiệp, kỷ niệm và tặng người
+                        đặc biệt. Mỗi bó đều được cắm riêng theo câu chuyện của khách.
+                    </p>
+                </div>
+                <ul class="about-list">
+                    <li>• Tư vấn chọn mẫu theo budget & người nhận (mẹ, người yêu, đồng nghiệp,...).</li>
+                    <li>• Chụp & gửi ảnh hoa cho khách duyệt trước khi giao.</li>
+                    <li>• Hỗ trợ viết thiệp, gợi ý lời chúc nếu khách cần.</li>
+                </ul>
+            </div>
+            <aside class="about-box">
+                <h3>Dịp tặng phù hợp</h3>
+                <p style="margin-top: 0">
+                    Sinh nhật, tốt nghiệp, kỷ niệm yêu nhau, 8/3, 20/10, cảm ơn sếp – hoặc đơn giản là một
+                    ngày bạn muốn ai đó vui hơn.
+                </p>
+                <p style="margin-bottom: 0">
+                    TikTok:
+                    <a href="https://www.tiktok.com/@hoayeuthuong311" target="_blank" rel="noreferrer"
+                        style="text-decoration: underline">@hoayeuthuong311</a>
+                </p>
+            </aside>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section section-muted">
+        <div class="container contact-layout">
+            <div>
+                <div class="section-header" style="margin-bottom: 0.9rem">
+                    <h2>Liên hệ đặt hoa</h2>
+                    <p>Nhắn tin nhanh để được gợi ý mẫu, chốt đơn và giao hoa trong khung giờ bạn mong muốn.</p>
+                </div>
+                <div class="contact-channels">
+                    <div>
+                        <strong>Điện thoại / Zalo:</strong> 0942 007 921
+                    </div>
+                    <div>
+                        <strong>Facebook:</strong> inbox fanpage (thêm đường link page của bạn)
+                    </div>
+                    <div>
+                        <strong>Địa chỉ tham khảo:</strong> 34B Lý Nam Đế, Hoàn Kiếm, Hà Nội
+                    </div>
+                    <div class="contact-chip">
+                        Gợi ý: khách có thể gửi mẫu trên web
+                        <a href="https://www.flowercorner.vn/shop-hoa-tuoi-ha-noi" target="_blank" rel="noreferrer"
+                            style="text-decoration: underline; color: inherit">flowercorner.vn</a>
+                        hoặc TikTok để shop tư vấn mix hoa tương tự.
+                    </div>
+                </div>
+            </div>
+
+            <form class="contact-form">
+                <h3>Form để lại thông tin nhanh</h3>
+                <div class="contact-grid">
+                    <div class="field">
+                        <label>Họ tên</label>
+                        <input type="text" />
+                    </div>
+                    <div class="field">
+                        <label>Số điện thoại</label>
+                        <input type="tel" />
+                    </div>
+                    <div class="field">
+                        <label>Ngày giao hoa</label>
+                        <input type="date" />
+                    </div>
+                    <div class="field">
+                        <label>Khung giờ mong muốn</label>
+                        <input type="text" placeholder="Ví dụ: 9h – 11h sáng" />
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Ghi chú thêm</label>
+                    <textarea rows="3" placeholder="Gửi mẫu hoa bạn thích, tone màu, budget dự kiến..."></textarea>
+                </div>
+                <button class="primary-btn" type="button">Gửi thông tin</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-inner">
+            <span>© Hoa Yêu Thương Hà Nội</span>
+            <span>Thiết kế landing page nhẹ, tập trung chuyển đổi đơn từ mạng xã hội.</span>
+        </div>
+    </footer>
+
+    <!-- LOGIN MODAL -->
+    <div id="loginModal" class="modal" aria-hidden="true">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Đăng nhập Admin</h3>
+                <button class="modal-close" type="button" onclick="closeLoginModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="field">
+                    <label for="loginUser">Tài khoản</label>
+                    <input id="loginUser" type="text" placeholder="admin" />
+                </div>
+                <div class="field">
+                    <label for="loginPass">Mật khẩu</label>
+                    <input id="loginPass" type="password" placeholder="••••••••" />
+                </div>
+                <div id="loginError" class="login-error">Sai tài khoản hoặc mật khẩu.</div>
+                <button class="primary-btn" type="button" onclick="handleLogin()">Đăng nhập</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHAT WIDGET -->
+    <div class="chat-widget">
+        <button id="chatToggle" class="chat-toggle" type="button">Chat nhanh</button>
+        <div id="chatPanel" class="chat-panel">
+            <div class="chat-header">
+                <span>Hoa Yêu Thương</span>
+                <button class="chat-close" type="button" onclick="toggleChat(false)">×</button>
+            </div>
+            <p>Nhắn tin Zalo hoặc Facebook, gửi mẫu & chốt đơn trong vài phút.</p>
+            <a class="chat-link btn-zalo" href="https://zalo.me/0942007921" target="_blank" rel="noreferrer">Chat
+                Zalo</a>
+            <a class="chat-link btn-fb" href="https://m.me/flowercorner.vn" target="_blank" rel="noreferrer">Facebook
+                Messenger</a>
+            <a class="chat-link btn-tiktok" href="https://www.tiktok.com/@hoayeuthuong311" target="_blank"
+                rel="noreferrer">Xem TikTok</a>
+        </div>
+    </div>
+
+    <script>
+        // Data hoa (dùng ảnh online từ FlowerCorner)
+        const initialFlowers = [
+            {
+                id: "sunny-days",
+                name: "Sunny Days",
+                price: "610.000đ",
+                tag: "Hướng dương & Baby",
+                image:
+                    "https://flowercorner.b-cdn.net/image/cache/catalog/products/Autumn_2024/sunny-days.jpg.webp",
+                description:
+                    "Bó hướng dương tươi sáng, kết hợp baby trắng – gửi năng lượng tích cực cho người nhận.",
+                focus: [
+                    "Hoa hướng dương: 6 cành",
+                    "Hoa baby trắng, style hiện đại trẻ trung",
+                    "Phù hợp: sinh nhật, tốt nghiệp, lời chúc động lực"
+                ]
+            },
+            {
+                id: "nang-mai",
+                name: "Nắng Mai",
+                price: "310.000đ",
+                tag: "Hoa tốt nghiệp",
+                image:
+                    "https://flowercorner.b-cdn.net/image/cache/catalog/products/Autumn_2024/nang-mai.jpg.webp",
+                description:
+                    "Tông vàng – tím tươi vui, rất hợp chúc mừng tốt nghiệp hoặc khởi đầu mới.",
+                focus: [
+                    "Hoa hướng dương phối thạch thảo tím & lá bạc",
+                    "Thiết kế gọn, cầm tay thoải mái",
+                    "Phù hợp: tốt nghiệp, chúc mừng thành tích"
+                ]
+            },
+            {
+                id: "mat-troi-be-con",
+                name: "Mặt Trời Bé Con",
+                price: "530.000đ",
+                tag: "Hướng dương",
+                image:
+                    "https://flowercorner.b-cdn.net/image/cache/catalog/products/August%202023/bo-hoa-huong-duong-5-bong-mat-troi-be-con.jpg.webp",
+                description:
+                    "Hướng dương mix cúc pingpong – tặng cho những người luôn tiến về phía trước.",
+                focus: [
+                    "Hoa hướng dương: 5 cành, cúc pingpong trắng",
+                    "Tông vàng ấm áp, phù hợp cả nam và nữ",
+                    "Phù hợp: tốt nghiệp, khai trương nhỏ, chúc mừng"
+                ]
+            },
+            {
+                id: "yeu-kieu",
+                name: "Yêu Kiều",
+                price: "550.000đ",
+                tag: "Hồng pastel",
+                image:
+                    "https://flowercorner.b-cdn.net/image/cache/catalog/products/Autumn_2024/yeu-kieu.jpg.webp",
+                description:
+                    "Hồng kem mix sao tím – vibe ngọt ngào, phù hợp tặng người yêu hoặc bạn thân.",
+                focus: [
+                    "Hồng kem: khoảng 15 cành",
+                    "Sao tím điểm xuyết, tone pastel nhẹ nhàng",
+                    "Phù hợp: sinh nhật, kỷ niệm, 8/3, 20/10"
+                ]
+            },
+            {
+                id: "your-day",
+                name: "Your Day",
+                price: "500.000đ",
+                tag: "Sinh nhật bạn bè",
+                image:
+                    "https://flowercorner.b-cdn.net/image/cache/catalog/products/Autumn_2024/your-day-1.jpg.webp",
+                description:
+                    "Bó hoa ngập tràn hồng kem & cẩm chướng trắng – dịu dàng nhưng vẫn rất sang.",
+                focus: [
+                    "Hồng kem phối cẩm chướng trắng",
+                    "Layout lớn, chụp ảnh rất đẹp",
+                    "Phù hợp: sinh nhật, tốt nghiệp, kỷ niệm"
+                ]
+            },
+            {
+                id: "greeny",
+                name: "Greeny",
+                price: "550.000đ",
+                tag: "Cát tường xanh",
+                image:
+                    "https://flowercorner.b-cdn.net/image/cache/catalog/products/August%202023/bo-hoa-cat-tuong-xanh-greeny.jpg.webp",
+                description:
+                    "Cát tường xanh tượng trưng cho may mắn & tài lộc – rất hợp tặng khai trương nhỏ.",
+                focus: [
+                    "Cát tường xoăn xanh: khoảng 20 cành",
+                    "Tông xanh lạ mắt, nhìn mát và sang",
+                    "Phù hợp: chúc mừng, khai trương, thăng chức"
+                ]
+            }
+        ];
+
+        let flowers = [...initialFlowers];
+        let isAdmin = false;
+
+        // Slider
+        const slides = [
+            {
+                title: "Sunny Days",
+                subtitle: "Hướng dương & baby trắng – lựa chọn an toàn mà vẫn nổi bật.",
+                badge: "Best seller",
+                image:
+                    "https://flowercorner.b-cdn.net/image/cache/catalog/products/Autumn_2024/sunny-days.jpg.webp"
+            },
+            {
+                title: "Yêu Kiều",
+                subtitle: "Hồng kem pastel, nhẹ nhàng – hợp tặng người yêu hoặc bạn thân.",
+                badge: "Tone pastel",
+                image:
+                    "https://flowercorner.b-cdn.net/image/cache/catalog/products/Autumn_2024/yeu-kieu.jpg.webp"
+            },
+            {
+                title: "Your Day",
+                subtitle: "Layout to, chụp ảnh đẹp – dành cho ngày đặc biệt của người nhận.",
+                badge: "Sinh nhật / tốt nghiệp",
+                image:
+                    "https://flowercorner.b-cdn.net/image/cache/catalog/products/Autumn_2024/your-day-1.jpg.webp"
+            },
+            {
+                title: "Mặt Trời Bé Con",
+                subtitle: "Hướng dương mix pingpong – mang lại cảm giác rực rỡ nhưng không quá chói.",
+                badge: "Tốt nghiệp",
+                image:
+                    "https://flowercorner.b-cdn.net/image/cache/catalog/products/August%202023/bo-hoa-huong-duong-5-bong-mat-troi-be-con.jpg.webp"
+            },
+            {
+                title: "Greeny",
+                subtitle: "Cát tường xanh lạ mắt – món quà nhỏ nhưng ý nghĩa cho lời chúc may mắn.",
+                badge: "May mắn",
+                image:
+                    "https://flowercorner.b-cdn.net/image/cache/catalog/products/August%202023/bo-hoa-cat-tuong-xanh-greeny.jpg.webp"
+            }
+        ];
+
+        let currentSlide = 0;
+
+        function renderSliderDots() {
+            const dotsContainer = document.getElementById("sliderDots");
+            dotsContainer.innerHTML = "";
+            slides.forEach((_, index) => {
+                const dot = document.createElement("div");
+                dot.className = "slider-dot" + (index === currentSlide ? " active" : "");
+                dot.addEventListener("click", () => {
+                    currentSlide = index;
+                    renderHeroSlide();
+                });
+                dotsContainer.appendChild(dot);
+            });
+        }
+
+        function renderHeroSlide() {
+            const slide = slides[currentSlide];
+            const img = document.getElementById("heroSlideImage");
+            const title = document.getElementById("heroSlideTitle");
+            const subtitle = document.getElementById("heroSlideSubtitle");
+            const badge = document.getElementById("heroSlideBadge");
+
+            img.src = slide.image;
+            img.alt = slide.title;
+            title.textContent = slide.title;
+            subtitle.textContent = slide.subtitle;
+            badge.textContent = slide.badge;
+
+            const dots = document.querySelectorAll(".slider-dot");
+            dots.forEach((dot, index) => {
+                dot.classList.toggle("active", index === currentSlide);
+            });
+        }
+
+        function changeSlide(delta) {
+            currentSlide = (currentSlide + delta + slides.length) % slides.length;
+            renderHeroSlide();
+        }
+
+        // Render grid hoa
+        function renderFlowers() {
+            const grid = document.getElementById("flowerGrid");
+            grid.innerHTML = "";
+
+            flowers.forEach((flower, index) => {
+                const card = document.createElement("article");
+                card.className = "flower-card";
+                card.innerHTML = `
+          <div class="flower-card-img">
+            <img src="${flower.image}" alt="${flower.name}">
+            <span class="flower-badge">${index < initialFlowers.length ? "Gợi ý từ shop" : "Mẫu mới thêm"
+                    }</span>
+          </div>
+          <div class="flower-body">
+            <h3>${flower.name}</h3>
+            <div class="flower-meta">
+              <span class="flower-price">${flower.price || ""}</span>
+              <span class="flower-tag">${flower.tag || "Mẫu tùy chọn"}</span>
+            </div>
+            <p class="flower-description">${flower.description || ""}</p>
+          </div>
+          <div class="card-actions">
+            <button class="secondary-btn" type="button">Xem chi tiết</button>
+            <button class="outline-btn" type="button">Gợi ý đặt hoa</button>
+          </div>
+        `;
+
+                const [viewBtn, contactBtn] = card.querySelectorAll("button");
+                viewBtn.addEventListener("click", () => showFlowerDetail(flower));
+                contactBtn.addEventListener("click", scrollToContact);
+
+                grid.appendChild(card);
+            });
+        }
+
+        // Chi tiết hoa
+        function showFlowerDetail(flower) {
+            const nameEl = document.getElementById("detailName");
+            const descEl = document.getElementById("detailDescription");
+            const imgEl = document.getElementById("detailImage");
+            const priceEl = document.getElementById("detailPrice");
+            const infoEl = document.getElementById("detailInfo");
+
+            nameEl.textContent = flower.name;
+            descEl.textContent = flower.description || "";
+            imgEl.src = flower.image;
+            imgEl.alt = flower.name;
+            priceEl.textContent = flower.price ? "Giá tham khảo: " + flower.price : "";
+            infoEl.innerHTML = "";
+
+            if (Array.isArray(flower.focus)) {
+                flower.focus.forEach((item) => {
+                    const li = document.createElement("li");
+                    li.textContent = "• " + item;
+                    infoEl.appendChild(li);
+                });
+            }
+
+            document.getElementById("detail").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        // Scroll helpers
+        function scrollToContact() {
+            const section = document.getElementById("contact");
+            if (section) section.scrollIntoView({ behavior: "smooth" });
+        }
+
+        function scrollToCollection() {
+            const section = document.getElementById("collection");
+            if (section) section.scrollIntoView({ behavior: "smooth" });
+        }
+
+        // Admin login
+        const loginModal = document.getElementById("loginModal");
+        const loginErrorEl = document.getElementById("loginError");
+        const loginBtn = document.getElementById("loginButton");
+        const adminBadge = document.getElementById("adminBadge");
+        const adminPanel = document.getElementById("adminPanel");
+
+        function openLoginModal() {
+            loginModal.classList.add("active");
+            loginErrorEl.style.display = "none";
+            document.getElementById("loginUser").focus();
+        }
+
+        function closeLoginModal() {
+            loginModal.classList.remove("active");
+        }
+
+        function handleLogin() {
+            const user = document.getElementById("loginUser").value.trim().toLowerCase();
+            const pass = document.getElementById("loginPass").value;
+
+            if (user === "admin" && pass === "admin123") {
+                isAdmin = true;
+                loginErrorEl.style.display = "none";
+                closeLoginModal();
+                loginBtn.style.display = "none";
+                adminBadge.style.display = "inline-flex";
+                adminPanel.style.display = "block";
+            } else {
+                loginErrorEl.style.display = "block";
+            }
+        }
+
+        function logoutAdmin() {
+            isAdmin = false;
+            adminPanel.style.display = "none";
+            adminBadge.style.display = "none";
+            loginBtn.style.display = "inline-flex";
+        }
+
+        // Thêm hoa mới từ form admin
+        const flowerForm = document.getElementById("flowerForm");
+        flowerForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            const name = document.getElementById("flowerName").value.trim();
+            const price = document.getElementById("flowerPrice").value.trim();
+            const tag = document.getElementById("flowerTag").value.trim();
+            const image = document.getElementById("flowerImage").value.trim();
+            const description = document.getElementById("flowerDescription").value.trim();
+
+            if (!name || !price || !image) return;
+
+            const newFlower = {
+                id: Date.now().toString(),
+                name,
+                price,
+                tag,
+                image,
+                description,
+                focus: []
+            };
+
+            flowers.unshift(newFlower);
+            renderFlowers();
+            flowerForm.reset();
+        });
+
+        // Chat widget
+        const chatToggleBtn = document.getElementById("chatToggle");
+        const chatPanel = document.getElementById("chatPanel");
+
+        function toggleChat(forceOpen) {
+            const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : !chatPanel.classList.contains("active");
+            if (shouldOpen) {
+                chatPanel.classList.add("active");
+            } else {
+                chatPanel.classList.remove("active");
+            }
+        }
+
+        chatToggleBtn.addEventListener("click", () => toggleChat());
+
+        // Đóng modal bằng phím ESC
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                closeLoginModal();
+                toggleChat(false);
+            }
+        });
+
+        // Khởi tạo
+        document.addEventListener("DOMContentLoaded", () => {
+            renderSliderDots();
+            renderHeroSlide();
+            renderFlowers();
+
+            // Auto slide
+            setInterval(() => {
+                changeSlide(1);
+            }, 7000);
+        });
+    </script>
+    
+</body>
+
+</html>
