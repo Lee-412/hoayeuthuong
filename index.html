@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hoa Yêu Thương – Tiệm hoa Hà Nội</title>
+    <title>Hoa Yêu Thương – Tiệm hoa TP. Hồ Chí Minh</title>
     <style>
         :root {
             --bg: #f7f0e9;
@@ -249,11 +249,6 @@
             align-items: center;
         }
 
-        .hero-cta-note {
-            font-size: 0.8rem;
-            color: var(--muted);
-        }
-
         .hero-slider {
             position: relative;
             background: var(--bg-alt);
@@ -384,6 +379,22 @@
             background: rgba(255, 255, 255, 0.9);
         }
 
+        /* COLLECTION LAYOUT (GRID + ADMIN PHẢI) */
+
+        .collection-layout {
+            display: grid;
+            gap: 2rem;
+            align-items: flex-start;
+        }
+
+        .collection-layout--guest {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .collection-layout--admin {
+            grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr);
+        }
+
         /* FLOWER GRID */
 
         .flower-grid {
@@ -497,6 +508,71 @@
             background: rgba(0, 0, 0, 0.02);
         }
 
+        /* ADMIN ACTIONS TRONG CARD */
+
+        .card-admin-row {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.45rem;
+            margin-top: 0.45rem;
+            font-size: 0.78rem;
+        }
+
+        .card-admin-btn {
+            background: transparent;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            text-decoration: underline;
+            color: var(--muted);
+        }
+
+        .card-admin-btn:hover {
+            color: #111111;
+        }
+
+        .card-admin-btn.delete {
+            color: #b91c1c;
+        }
+
+        /* PAGINATION */
+
+        .pagination {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 0.4rem;
+            margin-top: 1rem;
+            font-size: 0.8rem;
+        }
+
+        .pagination-info {
+            margin-right: auto;
+            color: var(--muted);
+        }
+
+        .pagination button {
+            min-width: 28px;
+            height: 28px;
+            border-radius: 999px;
+            border: 1px solid rgba(0, 0, 0, 0.12);
+            background: #ffffff;
+            cursor: pointer;
+            padding: 0 0.5rem;
+            font-size: 0.78rem;
+        }
+
+        .pagination button[disabled] {
+            opacity: 0.45;
+            cursor: default;
+        }
+
+        .pagination button.active {
+            background: #111111;
+            color: #ffffff;
+            border-color: #111111;
+        }
+
         /* DETAIL SECTION */
 
         .detail-layout {
@@ -560,7 +636,7 @@
         /* ADMIN PANEL */
 
         .admin-panel {
-            border-top: 1px solid rgba(0, 0, 0, 0.03);
+            border-top: none;
         }
 
         .admin-form {
@@ -606,6 +682,67 @@
             background: #ffffff;
         }
 
+        /* ADMIN IMPORT */
+
+        .admin-import {
+            margin-top: 1.3rem;
+            padding-top: 1rem;
+            border-top: 1px dashed rgba(0, 0, 0, 0.08);
+            font-size: 0.85rem;
+        }
+
+        .admin-import h3 {
+            margin: 0 0 0.4rem;
+            font-size: 0.95rem;
+        }
+
+        .admin-import-help {
+            margin: 0 0 0.4rem;
+            color: var(--muted);
+        }
+
+        .admin-import textarea {
+            width: 100%;
+            border-radius: 12px;
+            border: 1px solid rgba(0, 0, 0, 0.12);
+            padding: 0.5rem 0.7rem;
+            font: inherit;
+            background: #faf6f0;
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .admin-import textarea:focus {
+            outline: none;
+            border-color: #111;
+            background: #fff;
+        }
+
+        .admin-import-btn {
+            margin-top: 0.5rem;
+            border-radius: 999px;
+            padding: 0.4rem 0.8rem;
+            font-size: 0.8rem;
+            border: 1px solid rgba(0, 0, 0, 0.16);
+            background: #fff;
+            cursor: pointer;
+        }
+
+        .admin-import-preview {
+            margin-top: 0.6rem;
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        .import-summary {
+            display: flex;
+            flex-direction: column;
+            gap: 0.1rem;
+            padding: 0.5rem 0.7rem;
+            border-radius: 12px;
+            background: #faf6f0;
+        }
+
         /* ABOUT + CONTACT */
 
         .about-layout {
@@ -641,12 +778,10 @@
         }
 
         .contact-layout {
-            display: grid;
-            grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-            gap: 2rem;
-            align-items: flex-start;
+            display: block;         
         }
-
+        
+        
         .contact-channels {
             display: flex;
             flex-direction: column;
@@ -683,10 +818,6 @@
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 0.8rem;
-        }
-
-        .contact-form .field {
-            margin-bottom: 0.3rem;
         }
 
         .contact-form button {
@@ -870,6 +1001,68 @@
             color: #ffffff;
         }
 
+        /* TOAST */
+
+        .toast {
+            position: fixed;
+            right: 1.25rem;
+            top: 1.25rem;
+            background: #111111;
+            color: #ffffff;
+            padding: 0.7rem 0.95rem;
+            border-radius: 16px;
+            font-size: 0.85rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 90;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+            transform: translateY(-8px);
+            max-width: 320px;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .toast.toast--danger {
+            background: #b91c1c;
+        }
+
+        .toast-content {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .toast-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.4rem;
+            margin-top: 0.25rem;
+        }
+
+        .toast-btn {
+            border-radius: 999px;
+            padding: 0.25rem 0.7rem;
+            font-size: 0.78rem;
+            cursor: pointer;
+            border: none;
+        }
+
+        .toast-btn-outline {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: #ffffff;
+        }
+
+        .toast-btn-danger {
+            background: #fecaca;
+            color: #7f1d1d;
+        }
+
         /* RESPONSIVE */
 
         @media (max-width: 1024px) {
@@ -901,6 +1094,10 @@
             .about-layout,
             .contact-layout,
             .detail-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .collection-layout--admin {
                 grid-template-columns: 1fr;
             }
         }
@@ -959,7 +1156,7 @@
         <div class="site-header-inner container">
             <div class="logo">
                 Hoa Yêu Thương
-                <span>Hà Nội</span>
+                <span>TP. Hồ Chí Minh</span>
             </div>
 
             <nav class="main-nav">
@@ -970,7 +1167,8 @@
             </nav>
 
             <div class="header-actions">
-                <button class="primary-btn" type="button" onclick="scrollToContact()">Đặt hoa ngay</button>
+                <a class="chat-link primary-btn" href="https://www.tiktok.com/@hoayeuthuong311" target="_blank"
+                    rel="noreferrer">Đặt hoa ngay</a>
                 <button id="loginButton" class="ghost-btn" type="button" onclick="openLoginModal()">
                     Admin
                 </button>
@@ -986,13 +1184,16 @@
     <section id="hero" class="hero section">
         <div class="container hero-inner">
             <div>
-                <div class="hero-kicker">Flower studio • Hà Nội</div>
+                <div class="hero-kicker">Hoa Yêu Thương • TP. Hồ Chí Minh</div>
                 <h1 class="hero-title">
                     Bó hoa tinh tế <span>gói trọn yêu thương</span>
                 </h1>
                 <p class="hero-subtitle">
-                    Thiết kế hoa theo phong cách nhẹ nhàng, trẻ trung. Phù hợp sinh nhật, tốt nghiệp,
-                    kỷ niệm và mọi khoảnh khắc bạn muốn nói “cảm ơn” hay “xin lỗi”.
+                    Hoa Yêu Thương gửi gắm niềm tin. Mỗi đóa hoa là một lời thì thầm tinh tế. 🌷 <br>
+                    
+                    Không cần đợi dịp lễ lớn. Chỉ cần là khoảnh khắc cần trao gửi yêu thương, sự trân trọng, hay một lời xin lỗi chân thành.
+                    Với phong cách nhẹ nhàng, trẻ trung và luôn tươi mới, Hoa Yêu Thương đồng hành cùng mọi cảm xúc. Sắc hoa duyên dáng sẵn
+                    sàng tô điểm cho sinh nhật, lễ tốt nghiệp, kỷ niệm và mọi khoảnh khắc rạng rỡ trong cuộc sống. ✨
                 </p>
                 <div class="hero-cta-row" style="margin-bottom: 0.9rem">
                     <button class="primary-btn" type="button" onclick="scrollToCollection()">
@@ -1003,7 +1204,7 @@
                     </button>
                 </div>
                 <div class="hero-highlights">
-                    <div class="hero-chip">Giao nhanh nội thành Hà Nội</div>
+                    <div class="hero-chip">Giao nhanh nội thành TP. Hồ Chí Minh</div>
                     <div class="hero-chip">Hoa giống hình 80–90%</div>
                     <div class="hero-chip">Tư vấn mix hoa theo budget</div>
                 </div>
@@ -1029,14 +1230,55 @@
         </div>
     </section>
 
-    <!-- COLLECTION -->
+    <!-- COLLECTION + ADMIN BÊN PHẢI -->
     <section id="collection" class="section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Bộ sưu tập hoa Hà Nội</h2>
-                <p>Chọn nhanh một mẫu hoa phù hợp, hoặc dùng làm gợi ý bố cục cho khách tự đặt theo yêu cầu.</p>
+        <div class="container collection-layout collection-layout--guest" id="collectionLayout">
+            <!-- CỘT TRÁI: GRID HOA -->
+            <div>
+                <div class="section-header">
+                    <h2>Bộ sưu tập hoa TP. Hồ Chí Minh</h2>
+                    <p>Chọn nhanh một mẫu hoa phù hợp, hoặc dùng làm gợi ý bố cục cho khách tự đặt theo yêu cầu.</p>
+                </div>
+                <div id="flowerGrid" class="flower-grid"></div>
+                <div id="flowerPagination" class="pagination"></div>
             </div>
-            <div id="flowerGrid" class="flower-grid"></div>
+
+            <!-- CỘT PHẢI: ADMIN PANEL (ẩn khi chưa đăng nhập) -->
+            <aside id="adminPanel" class="admin-panel" style="display: none">
+                <div class="section-header" style="margin-bottom: 0.9rem">
+                    <h2>Khu vực quản trị mẫu hoa</h2>
+                    <p>Thêm bớt mẫu hoa dùng cho landing, đổi ảnh & giá chỉ trong vài giây.</p>
+                </div>
+
+                <form id="flowerForm" class="admin-form">
+                    <div class="admin-grid">
+                        <div class="field">
+                            <label for="flowerName">Tên mẫu hoa *</label>
+                            <input id="flowerName" type="text" required />
+                        </div>
+                        <div class="field">
+                            <label for="flowerPrice">Giá hiển thị *</label>
+                            <input id="flowerPrice" type="text" placeholder="Ví dụ: 550.000đ" required />
+                        </div>
+                        <div class="field">
+                            <label for="flowerTag">Loại / dịp tặng</label>
+                            <input id="flowerTag" type="text" placeholder="Sinh nhật, Tốt nghiệp..." />
+                        </div>
+                        <div class="field">
+                            <label for="flowerImage">Link ảnh (URL) *</label>
+                            <input id="flowerImage" type="url" placeholder="https://..." required />
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="flowerDescription">Mô tả ngắn</label>
+                        <textarea id="flowerDescription" rows="2"
+                            placeholder="Tông màu, cảm xúc, gợi ý dịp tặng..."></textarea>
+                    </div>
+                    <button class="primary-btn" type="submit">Lưu mẫu hoa</button>
+                </form>
+
+                
+            </aside>
         </div>
     </section>
 
@@ -1060,47 +1302,10 @@
                 <div class="detail-cta">
                     <span id="detailPrice" class="detail-price"></span>
                     <button class="primary-btn" type="button" onclick="scrollToContact()">
-                        Đặt hoa qua Zalo
+                        Đặt hoa
                     </button>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- ADMIN (CHỈ HIỆN KHI ĐĂNG NHẬP) -->
-    <section id="adminPanel" class="section admin-panel" style="display: none">
-        <div class="container">
-            <div class="section-header">
-                <h2>Khu vực quản trị mẫu hoa</h2>
-                <p>Thêm bớt mẫu hoa dùng cho landing, đổi ảnh & giá chỉ trong vài giây.</p>
-            </div>
-
-            <form id="flowerForm" class="admin-form">
-                <div class="admin-grid">
-                    <div class="field">
-                        <label for="flowerName">Tên mẫu hoa *</label>
-                        <input id="flowerName" type="text" required />
-                    </div>
-                    <div class="field">
-                        <label for="flowerPrice">Giá hiển thị *</label>
-                        <input id="flowerPrice" type="text" placeholder="Ví dụ: 550.000đ" required />
-                    </div>
-                    <div class="field">
-                        <label for="flowerTag">Loại / dịp tặng</label>
-                        <input id="flowerTag" type="text" placeholder="Sinh nhật, Tốt nghiệp..." />
-                    </div>
-                    <div class="field">
-                        <label for="flowerImage">Link ảnh (URL) *</label>
-                        <input id="flowerImage" type="url" placeholder="https://flowercorner.b-cdn.net/..." required />
-                    </div>
-                </div>
-                <div class="field">
-                    <label for="flowerDescription">Mô tả ngắn</label>
-                    <textarea id="flowerDescription" rows="2"
-                        placeholder="Tông màu, cảm xúc, gợi ý dịp tặng..."></textarea>
-                </div>
-                <button class="primary-btn" type="submit">Thêm mẫu hoa vào bộ sưu tập</button>
-            </form>
         </div>
     </section>
 
@@ -1146,57 +1351,33 @@
                 </div>
                 <div class="contact-channels">
                     <div>
-                        <strong>Điện thoại / Zalo:</strong> 0942 007 921
+                        <strong>Điện thoại / Zalo:</strong> 0911 457 245
                     </div>
                     <div>
-                        <strong>Facebook:</strong> inbox fanpage (thêm đường link page của bạn)
+                        <strong>TikTok:</strong> <a href="https://www.tiktok.com/@hoayeuthuong311" target="_blank"
+                            rel="noreferrer" style="text-decoration: underline; color: inherit">@hoayeuthuong311</a>
                     </div>
                     <div>
-                        <strong>Địa chỉ tham khảo:</strong> 34B Lý Nam Đế, Hoàn Kiếm, Hà Nội
+                        <strong>Địa chỉ tham khảo:</strong> 17/5 P. Phú Nhuận, TP. Hồ Chí Minh
                     </div>
                     <div class="contact-chip">
                         Gợi ý: khách có thể gửi mẫu trên web
-                        <a href="https://www.flowercorner.vn/shop-hoa-tuoi-ha-noi" target="_blank" rel="noreferrer"
-                            style="text-decoration: underline; color: inherit">flowercorner.vn</a>
+                        <a href="https://www.tiktok.com/@hoayeuthuong311" target="_blank" rel="noreferrer"
+                            style="text-decoration: underline; color: inherit">@hoayeuthuong311</a>
                         hoặc TikTok để shop tư vấn mix hoa tương tự.
                     </div>
                 </div>
             </div>
 
-            <form class="contact-form">
-                <h3>Form để lại thông tin nhanh</h3>
-                <div class="contact-grid">
-                    <div class="field">
-                        <label>Họ tên</label>
-                        <input type="text" />
-                    </div>
-                    <div class="field">
-                        <label>Số điện thoại</label>
-                        <input type="tel" />
-                    </div>
-                    <div class="field">
-                        <label>Ngày giao hoa</label>
-                        <input type="date" />
-                    </div>
-                    <div class="field">
-                        <label>Khung giờ mong muốn</label>
-                        <input type="text" placeholder="Ví dụ: 9h – 11h sáng" />
-                    </div>
-                </div>
-                <div class="field">
-                    <label>Ghi chú thêm</label>
-                    <textarea rows="3" placeholder="Gửi mẫu hoa bạn thích, tone màu, budget dự kiến..."></textarea>
-                </div>
-                <button class="primary-btn" type="button">Gửi thông tin</button>
-            </form>
+          
         </div>
     </section>
 
     <!-- FOOTER -->
     <footer>
         <div class="container footer-inner">
-            <span>© Hoa Yêu Thương Hà Nội</span>
-            <span>Thiết kế landing page nhẹ, tập trung chuyển đổi đơn từ mạng xã hội.</span>
+            <span>© Hoa Yêu Thương TP. Hồ Chí Minh</span>
+            <span>Landing page nhẹ, tập trung chuyển đổi đơn từ mạng xã hội.</span>
         </div>
     </footer>
 
@@ -1231,91 +1412,138 @@
                 <button class="chat-close" type="button" onclick="toggleChat(false)">×</button>
             </div>
             <p>Nhắn tin Zalo hoặc Facebook, gửi mẫu & chốt đơn trong vài phút.</p>
-            <a class="chat-link btn-zalo" href="https://zalo.me/0942007921" target="_blank" rel="noreferrer">Chat
+            <a class="chat-link btn-zalo" href="https://zalo.me/0911457245" target="_blank" rel="noreferrer">Chat
                 Zalo</a>
-            <a class="chat-link btn-fb" href="https://m.me/flowercorner.vn" target="_blank" rel="noreferrer">Facebook
+            <a class="chat-link btn-fb" href="https://www.facebook.com" target="_blank" rel="noreferrer">Facebook
                 Messenger</a>
             <a class="chat-link btn-tiktok" href="https://www.tiktok.com/@hoayeuthuong311" target="_blank"
                 rel="noreferrer">Xem TikTok</a>
         </div>
     </div>
 
+    <!-- TOAST -->
+    <div id="toast" class="toast"></div>
+
     <script>
-        // Data hoa (dùng ảnh online từ FlowerCorner)
+        // ==== HÌNH ẢNH HOA (đa dạng link) ====
+        const FLOWER_IMAGES = {
+            sunnyDays: "https://flowercorner.b-cdn.net/image/cache/catalog/products/Autumn_2024/sunny-days.jpg.webp",
+            nangMai: "https://flowercorner.b-cdn.net/image/cache/catalog/products/Autumn_2024/nang-mai.jpg.webp",
+            yeuKieu: "https://flowercorner.b-cdn.net/image/cache/catalog/products/Autumn_2024/yeu-kieu.jpg.webp",
+            yourDay: "https://flowercorner.b-cdn.net/image/cache/catalog/products/Autumn_2024/your-day-1.jpg.webp",
+            matTroiBeCon: "https://flowercorner.b-cdn.net/image/cache/catalog/products/August%202023/bo-hoa-huong-duong-5-bong-mat-troi-be-con.jpg.webp",
+            greeny: "https://flowercorner.b-cdn.net/image/cache/catalog/products/August%202023/bo-hoa-cat-tuong-xanh-greeny.jpg.webp",
+            mixPastel1: "https://images.pexels.com/photos/34589291/pexels-photo-34589291.jpeg?cs=srgb&dl=pexels-soc-nang-d-ng-2150345854-34589291.jpg&fm=jpg",
+            mixPastel2: "https://images.pexels.com/photos/6794601/pexels-photo-6794601.jpeg?cs=srgb&dl=pexels-piotr-arnoldes-7862031-6794601.jpg&fm=jpg",
+            mixPastel3: "https://images.pexels.com/photos/6794592/pexels-photo-6794592.jpeg?cs=srgb&dl=pexels-piotr-arnoldes-7862031-6794592.jpg&fm=jpg",
+            mixPastel4: "https://images.pexels.com/photos/11426824/pexels-photo-11426824.jpeg?cs=srgb&dl=pexels-albinawhite-11426824.jpg&fm=jpg"
+        };
+
+        // ==== DATA HOA GỐC (20 mẫu, 6 hoa / trang) ====
         const initialFlowers = [
             {
-                id: "sunny-days",
-                name: "Sunny Days",
-                price: "610.000đ",
-                tag: "Hướng dương & Baby",
-                image:
-                    "https://flowercorner.b-cdn.net/image/cache/catalog/products/Autumn_2024/sunny-days.jpg.webp",
-                description:
-                    "Bó hướng dương tươi sáng, kết hợp baby trắng – gửi năng lượng tích cực cho người nhận.",
+                id: "the-hope",
+                name: "The Hope",
+                price: "Từ 250.000đ",
+                tag: "Hoa chúc mừng",
+                image: FLOWER_IMAGES.sunnyDays,
+                description: "Bó hoa tông vàng – trắng tươi sáng, hợp gửi lời động viên và khởi đầu mới.",
                 focus: [
-                    "Hoa hướng dương: 6 cành",
-                    "Hoa baby trắng, style hiện đại trẻ trung",
-                    "Phù hợp: sinh nhật, tốt nghiệp, lời chúc động lực"
+                    "Phong cách gọn, dễ cầm tay",
+                    "Phù hợp: chúc mừng, động viên, tốt nghiệp",
+                    "Tone tươi, lên hình rất bắt mắt"
                 ]
             },
             {
-                id: "nang-mai",
-                name: "Nắng Mai",
-                price: "310.000đ",
-                tag: "Hoa tốt nghiệp",
-                image:
-                    "https://flowercorner.b-cdn.net/image/cache/catalog/products/Autumn_2024/nang-mai.jpg.webp",
-                description:
-                    "Tông vàng – tím tươi vui, rất hợp chúc mừng tốt nghiệp hoặc khởi đầu mới.",
+                id: "cozy",
+                name: "Cozy",
+                price: "Từ 370.000đ",
+                tag: "Hoa sinh nhật",
+                image: FLOWER_IMAGES.mixPastel1,
+                description: "Pastel hồng – trắng ấm áp, hợp sinh nhật bạn thân, đồng nghiệp.",
                 focus: [
-                    "Hoa hướng dương phối thạch thảo tím & lá bạc",
-                    "Thiết kế gọn, cầm tay thoải mái",
-                    "Phù hợp: tốt nghiệp, chúc mừng thành tích"
+                    "Hồng pastel phối hoa trắng và lá bạc",
+                    "Không quá to, dễ mang đi ăn tiệc",
+                    "Vibe ấm áp, tinh tế"
                 ]
             },
             {
-                id: "mat-troi-be-con",
-                name: "Mặt Trời Bé Con",
-                price: "530.000đ",
-                tag: "Hướng dương",
-                image:
-                    "https://flowercorner.b-cdn.net/image/cache/catalog/products/August%202023/bo-hoa-huong-duong-5-bong-mat-troi-be-con.jpg.webp",
-                description:
-                    "Hướng dương mix cúc pingpong – tặng cho những người luôn tiến về phía trước.",
+                id: "simple",
+                name: "Simple",
+                price: "Từ 390.000đ",
+                tag: "Hoa tặng bạn",
+                image: FLOWER_IMAGES.nangMai,
+                description: "Layout đơn giản, dễ thương – dành cho những lời cảm ơn nhẹ nhàng.",
                 focus: [
-                    "Hoa hướng dương: 5 cành, cúc pingpong trắng",
-                    "Tông vàng ấm áp, phù hợp cả nam và nữ",
-                    "Phù hợp: tốt nghiệp, khai trương nhỏ, chúc mừng"
+                    "Tone vàng – tím trẻ trung",
+                    "Dễ mix thêm thiệp, quà nhỏ",
+                    "Phù hợp: cảm ơn, chúc mừng nhẹ"
                 ]
             },
             {
-                id: "yeu-kieu",
-                name: "Yêu Kiều",
-                price: "550.000đ",
-                tag: "Hồng pastel",
-                image:
-                    "https://flowercorner.b-cdn.net/image/cache/catalog/products/Autumn_2024/yeu-kieu.jpg.webp",
-                description:
-                    "Hồng kem mix sao tím – vibe ngọt ngào, phù hợp tặng người yêu hoặc bạn thân.",
+                id: "mot-tinh-yeu",
+                name: "Một Tình Yêu",
+                price: "Từ 410.000đ",
+                tag: "Hoa tình yêu",
+                image: FLOWER_IMAGES.mixPastel2,
+                description: "Nhiều hồng pastel, nhẹ nhàng nhưng vẫn đủ ấn tượng để tỏ tình.",
                 focus: [
-                    "Hồng kem: khoảng 15 cành",
-                    "Sao tím điểm xuyết, tone pastel nhẹ nhàng",
-                    "Phù hợp: sinh nhật, kỷ niệm, 8/3, 20/10"
+                    "Tông hồng phấn, trắng, chấm vàng",
+                    "Vibe lãng mạn nhưng không “sến”",
+                    "Phù hợp: tỏ tình, kỉ niệm yêu nhau"
+                ]
+            },
+            {
+                id: "little-tana",
+                name: "Little Tana",
+                price: "420.000đ",
+                tag: "Hoa dễ thương",
+                image: FLOWER_IMAGES.matTroiBeCon,
+                description: "Bó tana & hoa mix nhỏ xinh, rất hợp tặng bạn bè.",
+                focus: [
+                    "Kích thước nhỏ, cầm tiện",
+                    "Phong cách Hàn Quốc nhẹ nhàng",
+                    "Phù hợp: tặng bạn thân, em gái"
+                ]
+            },
+            {
+                id: "chamomile",
+                name: "Chamomile",
+                price: "450.000đ",
+                tag: "Hoa tana",
+                image: FLOWER_IMAGES.yourDay,
+                description: "Tana trắng nổi bật trên nền giấy pastel, nhìn là thấy bình yên.",
+                focus: [
+                    "Tana trắng phối lá xanh",
+                    "Tone nhẹ nhàng, thanh lịch",
+                    "Phù hợp: sinh nhật, thăm hỏi"
+                ]
+            },
+            {
+                id: "phep-mau",
+                name: "Phép Màu",
+                price: "450.000đ",
+                tag: "Hoa chúc mừng",
+                image: FLOWER_IMAGES.greeny,
+                description: "Tông xanh – trắng lạ mắt, tạo cảm giác tươi mới và khác biệt.",
+                focus: [
+                    "Cát tường xanh làm chủ đạo",
+                    "Layout đứng, nhìn khá sang",
+                    "Phù hợp: khai trương nhỏ, chúc mừng"
                 ]
             },
             {
                 id: "your-day",
                 name: "Your Day",
-                price: "500.000đ",
+                price: "530.000đ",
                 tag: "Sinh nhật bạn bè",
-                image:
-                    "https://flowercorner.b-cdn.net/image/cache/catalog/products/Autumn_2024/your-day-1.jpg.webp",
+                image: FLOWER_IMAGES.yourDay,
                 description:
                     "Bó hoa ngập tràn hồng kem & cẩm chướng trắng – dịu dàng nhưng vẫn rất sang.",
                 focus: [
-                    "Hồng kem phối cẩm chướng trắng",
-                    "Layout lớn, chụp ảnh rất đẹp",
-                    "Phù hợp: sinh nhật, tốt nghiệp, kỷ niệm"
+                    "Layout lớn, chụp ảnh đẹp",
+                    "Tone kem – trắng dễ mix outfit",
+                    "Phù hợp: sinh nhật, tốt nghiệp"
                 ]
             },
             {
@@ -1323,62 +1551,270 @@
                 name: "Greeny",
                 price: "550.000đ",
                 tag: "Cát tường xanh",
-                image:
-                    "https://flowercorner.b-cdn.net/image/cache/catalog/products/August%202023/bo-hoa-cat-tuong-xanh-greeny.jpg.webp",
+                image: FLOWER_IMAGES.greeny,
                 description:
                     "Cát tường xanh tượng trưng cho may mắn & tài lộc – rất hợp tặng khai trương nhỏ.",
                 focus: [
-                    "Cát tường xoăn xanh: khoảng 20 cành",
-                    "Tông xanh lạ mắt, nhìn mát và sang",
-                    "Phù hợp: chúc mừng, khai trương, thăng chức"
+                    "Khoảng 20 cành cát tường xoăn",
+                    "Tông xanh mát, lạ mắt",
+                    "Phù hợp: chúc mừng, thăng chức"
+                ]
+            },
+            {
+                id: "red-wine",
+                name: "Red Wine",
+                price: "550.000đ",
+                tag: "Hoa hồng đỏ",
+                image: FLOWER_IMAGES.mixPastel3,
+                description:
+                    "Hồng đỏ – trắng xen kẽ, phù hợp tặng người yêu hoặc kỉ niệm ngày đặc biệt.",
+                focus: [
+                    "Hồng đỏ làm điểm nhấn",
+                    "Tone sang, phù hợp buổi tối",
+                    "Phù hợp: kỉ niệm, hẹn hò"
+                ]
+            },
+            {
+                id: "yeu-kieu",
+                name: "Yêu Kiều",
+                price: "550.000đ",
+                tag: "Hồng pastel",
+                image: FLOWER_IMAGES.yeuKieu,
+                description:
+                    "Hồng kem mix sao tím – vibe ngọt ngào, phù hợp tặng người yêu hoặc bạn thân.",
+                focus: [
+                    "Hồng kem khoảng 15 cành",
+                    "Tone pastel nhẹ nhàng",
+                    "Phù hợp: sinh nhật, 8/3, 20/10"
+                ]
+            },
+            {
+                id: "nang-tho",
+                name: "Nàng Thơ",
+                price: "560.000đ",
+                tag: "Pastel nhẹ nhàng",
+                image: FLOWER_IMAGES.mixPastel4,
+                description:
+                    "Bó hoa mang cảm giác ‘nàng thơ’ đúng nghĩa – mềm mại, mộng mơ, đầy nữ tính.",
+                focus: [
+                    "Mix nhiều loại hoa pastel",
+                    "Phù hợp: chụp ảnh, tặng người yêu",
+                    "Tone hợp style nhẹ nhàng"
+                ]
+            },
+            {
+                id: "hong-diu-dang",
+                name: "Hồng Dịu Dàng",
+                price: "570.000đ",
+                tag: "Hoa cho nàng",
+                image: FLOWER_IMAGES.mixPastel1,
+                description:
+                    "Hồng kem và hồng phấn phối tinh tế, cực hợp các dịp quan trọng của nàng.",
+                focus: [
+                    "Vibe nữ tính, ngọt ngào",
+                    "Phù hợp: sinh nhật, lễ, kỉ niệm",
+                    "Hợp khi đi cùng bánh kem / quà"
+                ]
+            },
+            {
+                id: "mat-biec",
+                name: "Mắt Biếc",
+                price: "Từ 570.000đ",
+                tag: "Tone xanh mát",
+                image: FLOWER_IMAGES.mixPastel2,
+                description:
+                    "Tone xanh – trắng hiện đại, cảm giác mát mắt, khác biệt với hoa thông thường.",
+                focus: [
+                    "Hoa trắng phối lá xanh",
+                    "Hợp tặng người có gu tối giản",
+                    "Phù hợp: chúc mừng, thăm hỏi"
+                ]
+            },
+            {
+                id: "ban-mai",
+                name: "Ban Mai",
+                price: "630.000đ",
+                tag: "Hoa chúc mừng",
+                image: FLOWER_IMAGES.nangMai,
+                description:
+                    "Tông vàng – cam rực rỡ như buổi sáng, hợp khai trương hoặc chúc mừng.",
+                focus: [
+                    "Hoa nhiều tầng lớp, nhìn đầy đặn",
+                    "Tạo cảm giác rộn ràng, may mắn",
+                    "Phù hợp: khai trương, thăng chức"
+                ]
+            },
+            {
+                id: "cutie-pie",
+                name: "Cutie Pie",
+                price: "630.000đ",
+                tag: "Hoa dễ thương",
+                image: FLOWER_IMAGES.sunnyDays,
+                description:
+                    "Hoa hồng nhỏ & hoa phụ xinh xắn – đúng kiểu ‘dễ thương muốn xỉu’.",
+                focus: [
+                    "Size vừa, phù hợp tặng bất ngờ",
+                    "Tone pastel trẻ trung",
+                    "Phù hợp: sinh nhật, tặng crush"
+                ]
+            },
+            {
+                id: "duyen-dang",
+                name: "Duyên Dáng",
+                price: "630.000đ",
+                tag: "Hoa sang",
+                image: FLOWER_IMAGES.mixPastel3,
+                description:
+                    "Bó hoa phối nhiều lớp, vừa sang vừa nữ tính – hợp tặng sếp nữ, đối tác.",
+                focus: [
+                    "Tone hồng – trắng – xanh",
+                    "Phong cách hiện đại, gọn gàng",
+                    "Phù hợp: chúc mừng, tri ân"
+                ]
+            },
+            {
+                id: "ha-ve",
+                name: "Hạ Về",
+                price: "640.000đ",
+                tag: "Hoa mùa hè",
+                image: FLOWER_IMAGES.yourDay,
+                description:
+                    "Màu sắc tươi tắn, nhìn vào là thấy mùa hè – hợp các dịp vui, năng động.",
+                focus: [
+                    "Hoa mix nhiều màu nhưng vẫn hài hòa",
+                    "Phù hợp: khai trương nhỏ, sinh nhật",
+                    "Lên hình nổi bật, bắt mắt"
+                ]
+            },
+            {
+                id: "my-girl",
+                name: "My Girl",
+                price: "Từ 660.000đ",
+                tag: "Tặng người yêu",
+                image: FLOWER_IMAGES.mixPastel4,
+                description:
+                    "Bó hoa dành riêng cho ‘My Girl’ – nhiều hồng pastel, siêu nữ tính.",
+                focus: [
+                    "Hợp mọi dịp của nàng",
+                    "Tone pastel hợp style Hàn Quốc",
+                    "Rất hợp chụp ảnh couple"
+                ]
+            },
+            {
+                id: "toa-sang",
+                name: "Tỏa Sáng",
+                price: "660.000đ",
+                tag: "Hoa nổi bật",
+                image: FLOWER_IMAGES.sunnyDays,
+                description:
+                    "Layout to, màu sắc rực rỡ – dành cho những khoảnh khắc cần ‘tỏa sáng’ thật sự.",
+                focus: [
+                    "Phù hợp: sự kiện, chúc mừng lớn",
+                    "Nhiều lớp hoa tạo độ hoành tráng",
+                    "Hợp chụp ảnh sân khấu / backdrop"
                 ]
             }
         ];
 
-        let flowers = [...initialFlowers];
+        const STORAGE_KEY = "hoaYeuthuong_flowers_v2";
+        const ITEMS_PER_PAGE = 6;
+        let currentPage = 1;
         let isAdmin = false;
+        let flowers = [];
+        let editingFlowerId = null;
+        const seedIds = new Set(initialFlowers.map(f => f.id));
 
-        // Slider
+        // Slider data
         const slides = [
             {
                 title: "Sunny Days",
                 subtitle: "Hướng dương & baby trắng – lựa chọn an toàn mà vẫn nổi bật.",
                 badge: "Best seller",
-                image:
-                    "https://flowercorner.b-cdn.net/image/cache/catalog/products/Autumn_2024/sunny-days.jpg.webp"
+                image: FLOWER_IMAGES.sunnyDays
             },
             {
                 title: "Yêu Kiều",
                 subtitle: "Hồng kem pastel, nhẹ nhàng – hợp tặng người yêu hoặc bạn thân.",
                 badge: "Tone pastel",
-                image:
-                    "https://flowercorner.b-cdn.net/image/cache/catalog/products/Autumn_2024/yeu-kieu.jpg.webp"
+                image: FLOWER_IMAGES.yeuKieu
             },
             {
                 title: "Your Day",
                 subtitle: "Layout to, chụp ảnh đẹp – dành cho ngày đặc biệt của người nhận.",
                 badge: "Sinh nhật / tốt nghiệp",
-                image:
-                    "https://flowercorner.b-cdn.net/image/cache/catalog/products/Autumn_2024/your-day-1.jpg.webp"
+                image: FLOWER_IMAGES.yourDay
             },
             {
                 title: "Mặt Trời Bé Con",
-                subtitle: "Hướng dương mix pingpong – mang lại cảm giác rực rỡ nhưng không quá chói.",
+                subtitle: "Hướng dương mix pingpong – rực rỡ nhưng không quá chói.",
                 badge: "Tốt nghiệp",
-                image:
-                    "https://flowercorner.b-cdn.net/image/cache/catalog/products/August%202023/bo-hoa-huong-duong-5-bong-mat-troi-be-con.jpg.webp"
+                image: FLOWER_IMAGES.matTroiBeCon
             },
             {
                 title: "Greeny",
-                subtitle: "Cát tường xanh lạ mắt – món quà nhỏ nhưng ý nghĩa cho lời chúc may mắn.",
+                subtitle: "Cát tường xanh – món quà nhỏ nhưng ý nghĩa cho lời chúc may mắn.",
                 badge: "May mắn",
-                image:
-                    "https://flowercorner.b-cdn.net/image/cache/catalog/products/August%202023/bo-hoa-cat-tuong-xanh-greeny.jpg.webp"
+                image: FLOWER_IMAGES.greeny
             }
         ];
 
         let currentSlide = 0;
+        let toastTimeout;
 
+        // ===== TOAST =====
+        function showToast(message, variant = "default") {
+            const toast = document.getElementById("toast");
+            if (!toast) return;
+            toast.classList.remove("toast--danger");
+            if (variant === "danger") {
+                toast.classList.add("toast--danger");
+            }
+            toast.textContent = message;
+            toast.classList.add("show");
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => toast.classList.remove("show"), 2600);
+        }
+
+        function showConfirmToast(message, onConfirm) {
+            const toast = document.getElementById("toast");
+            if (!toast) return;
+
+            clearTimeout(toastTimeout);
+            toast.classList.add("toast--danger");
+            toast.innerHTML = `
+        <div class="toast-content">
+          <span>${message}</span>
+          <div class="toast-actions">
+            <button type="button" class="toast-btn toast-btn-outline">Hủy</button>
+            <button type="button" class="toast-btn toast-btn-danger">Xóa</button>
+          </div>
+        </div>
+      `;
+            toast.classList.add("show");
+
+            const cancelBtn = toast.querySelector(".toast-btn-outline");
+            const confirmBtn = toast.querySelector(".toast-btn-danger");
+
+            const hide = () => {
+                toast.classList.remove("show", "toast--danger");
+                toast.innerHTML = "";
+            };
+
+            const autoHide = setTimeout(hide, 7000);
+
+            cancelBtn.addEventListener("click", () => {
+                clearTimeout(autoHide);
+                hide();
+            });
+
+            confirmBtn.addEventListener("click", () => {
+                clearTimeout(autoHide);
+                hide();
+                if (typeof onConfirm === "function") onConfirm();
+            });
+        }
+
+        // ===== SLIDER =====
         function renderSliderDots() {
             const dotsContainer = document.getElementById("sliderDots");
             dotsContainer.innerHTML = "";
@@ -1417,19 +1853,49 @@
             renderHeroSlide();
         }
 
-        // Render grid hoa
+        // ===== HELPER LOAD/SAVE HOA =====
+        function loadFlowersFromStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return [...initialFlowers];
+                const parsed = JSON.parse(raw);
+                if (!Array.isArray(parsed)) return [...initialFlowers];
+                return parsed;
+            } catch (e) {
+                return [...initialFlowers];
+            }
+        }
+
+        function saveFlowersToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(flowers));
+            } catch (e) {
+                // im lặng, không cần toast
+            }
+        }
+
+        // ===== FLOWER GRID + DETAIL =====
         function renderFlowers() {
             const grid = document.getElementById("flowerGrid");
+            if (!grid) return;
+            const totalPages = Math.max(1, Math.ceil(flowers.length / ITEMS_PER_PAGE));
+            if (currentPage > totalPages) currentPage = totalPages;
+
+            const start = (currentPage - 1) * ITEMS_PER_PAGE;
+            const pageItems = flowers.slice(start, start + ITEMS_PER_PAGE);
+
             grid.innerHTML = "";
 
-            flowers.forEach((flower, index) => {
+            pageItems.forEach((flower) => {
                 const card = document.createElement("article");
                 card.className = "flower-card";
+
+                const isSeed = seedIds.has(flower.id);
+
                 card.innerHTML = `
           <div class="flower-card-img">
             <img src="${flower.image}" alt="${flower.name}">
-            <span class="flower-badge">${index < initialFlowers.length ? "Gợi ý từ shop" : "Mẫu mới thêm"
-                    }</span>
+            <span class="flower-badge">${isSeed ? "Gợi ý từ shop" : "Mẫu mới thêm"}</span>
           </div>
           <div class="flower-body">
             <h3>${flower.name}</h3>
@@ -1445,15 +1911,83 @@
           </div>
         `;
 
-                const [viewBtn, contactBtn] = card.querySelectorAll("button");
+                const [viewBtn, contactBtn] = card.querySelectorAll(".card-actions button");
                 viewBtn.addEventListener("click", () => showFlowerDetail(flower));
                 contactBtn.addEventListener("click", scrollToContact);
 
+                if (isAdmin) {
+                    const adminRow = document.createElement("div");
+                    adminRow.className = "card-admin-row";
+                    adminRow.innerHTML = `
+            <button type="button" class="card-admin-btn edit">Sửa</button>
+            <button type="button" class="card-admin-btn delete">Xóa</button>
+          `;
+                    const editBtn = adminRow.querySelector(".edit");
+                    const deleteBtn = adminRow.querySelector(".delete");
+                    editBtn.addEventListener("click", () => startEditFlower(flower));
+                    deleteBtn.addEventListener("click", () => deleteFlower(flower.id));
+                    card.appendChild(adminRow);
+                }
+
                 grid.appendChild(card);
+            });
+
+            renderPagination();
+        }
+
+        function renderPagination() {
+            const container = document.getElementById("flowerPagination");
+            if (!container) return;
+
+            const totalPages = Math.max(1, Math.ceil(flowers.length / ITEMS_PER_PAGE));
+
+            if (totalPages <= 1) {
+                container.style.display = "none";
+                container.innerHTML = "";
+                return;
+            }
+
+            container.style.display = "flex";
+            container.innerHTML = "";
+
+            const info = document.createElement("span");
+            info.className = "pagination-info";
+            info.textContent = `Trang ${currentPage}/${totalPages}`;
+            container.appendChild(info);
+
+            const createBtn = (label, disabled, onClick, isActive = false) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.textContent = label;
+                if (disabled) btn.disabled = true;
+                if (isActive) btn.classList.add("active");
+                if (!disabled) btn.addEventListener("click", onClick);
+                container.appendChild(btn);
+            };
+
+            createBtn("‹", currentPage === 1, () => {
+                currentPage--;
+                renderFlowers();
+            });
+
+            for (let page = 1; page <= totalPages; page++) {
+                createBtn(
+                    String(page),
+                    false,
+                    () => {
+                        currentPage = page;
+                        renderFlowers();
+                    },
+                    page === currentPage
+                );
+            }
+
+            createBtn("›", currentPage === totalPages, () => {
+                currentPage++;
+                renderFlowers();
             });
         }
 
-        // Chi tiết hoa
         function showFlowerDetail(flower) {
             const nameEl = document.getElementById("detailName");
             const descEl = document.getElementById("detailDescription");
@@ -1468,7 +2002,7 @@
             priceEl.textContent = flower.price ? "Giá tham khảo: " + flower.price : "";
             infoEl.innerHTML = "";
 
-            if (Array.isArray(flower.focus)) {
+            if (Array.isArray(flower.focus) && flower.focus.length) {
                 flower.focus.forEach((item) => {
                     const li = document.createElement("li");
                     li.textContent = "• " + item;
@@ -1476,10 +2010,12 @@
                 });
             }
 
-            document.getElementById("detail").scrollIntoView({ behavior: "smooth", block: "start" });
+            document
+                .getElementById("detail")
+                .scrollIntoView({ behavior: "smooth", block: "start" });
         }
 
-        // Scroll helpers
+        // ===== SCROLL HELPERS =====
         function scrollToContact() {
             const section = document.getElementById("contact");
             if (section) section.scrollIntoView({ behavior: "smooth" });
@@ -1490,12 +2026,13 @@
             if (section) section.scrollIntoView({ behavior: "smooth" });
         }
 
-        // Admin login
+        // ===== LOGIN / ADMIN =====
         const loginModal = document.getElementById("loginModal");
         const loginErrorEl = document.getElementById("loginError");
         const loginBtn = document.getElementById("loginButton");
         const adminBadge = document.getElementById("adminBadge");
         const adminPanel = document.getElementById("adminPanel");
+        const collectionLayout = document.getElementById("collectionLayout");
 
         function openLoginModal() {
             loginModal.classList.add("active");
@@ -1518,6 +2055,12 @@
                 loginBtn.style.display = "none";
                 adminBadge.style.display = "inline-flex";
                 adminPanel.style.display = "block";
+                if (collectionLayout) {
+                    collectionLayout.classList.remove("collection-layout--guest");
+                    collectionLayout.classList.add("collection-layout--admin");
+                }
+                renderFlowers();
+                showToast("Đăng nhập admin thành công.");
             } else {
                 loginErrorEl.style.display = "block";
             }
@@ -1528,11 +2071,32 @@
             adminPanel.style.display = "none";
             adminBadge.style.display = "none";
             loginBtn.style.display = "inline-flex";
+            if (collectionLayout) {
+                collectionLayout.classList.remove("collection-layout--admin");
+                collectionLayout.classList.add("collection-layout--guest");
+            }
+            editingFlowerId = null;
+            showToast("Đã thoát chế độ admin.");
+            renderFlowers();
         }
 
-        // Thêm hoa mới từ form admin
-        const flowerForm = document.getElementById("flowerForm");
-        flowerForm.addEventListener("submit", function (e) {
+        // ===== ADMIN: ADD / EDIT 1 HOA =====
+        function startEditFlower(flower) {
+            const form = document.getElementById("flowerForm");
+            if (!form) return;
+
+            document.getElementById("flowerName").value = flower.name || "";
+            document.getElementById("flowerPrice").value = flower.price || "";
+            document.getElementById("flowerTag").value = flower.tag || "";
+            document.getElementById("flowerImage").value = flower.image || "";
+            document.getElementById("flowerDescription").value = flower.description || "";
+
+            editingFlowerId = flower.id;
+            showToast(`Đang chỉnh sửa "${flower.name}". Sau khi lưu, danh sách sẽ cập nhật.`);
+            form.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        function handleFlowerSubmit(e) {
             e.preventDefault();
             const name = document.getElementById("flowerName").value.trim();
             const price = document.getElementById("flowerPrice").value.trim();
@@ -1542,27 +2106,135 @@
 
             if (!name || !price || !image) return;
 
-            const newFlower = {
-                id: Date.now().toString(),
-                name,
-                price,
-                tag,
-                image,
-                description,
-                focus: []
-            };
+            if (editingFlowerId) {
+                const idx = flowers.findIndex((f) => f.id === editingFlowerId);
+                if (idx !== -1) {
+                    flowers[idx] = {
+                        ...flowers[idx],
+                        name,
+                        price,
+                        tag,
+                        image,
+                        description
+                    };
+                    showToast("Đã cập nhật mẫu hoa.");
+                }
+                editingFlowerId = null;
+            } else {
+                const newFlower = {
+                    id: Date.now().toString(),
+                    name,
+                    price,
+                    tag,
+                    image,
+                    description,
+                    focus: []
+                };
+                flowers.unshift(newFlower);
+                showToast("Đã thêm 1 mẫu hoa mới vào bộ sưu tập.");
+            }
 
-            flowers.unshift(newFlower);
+            saveFlowersToStorage();
             renderFlowers();
-            flowerForm.reset();
-        });
+            e.target.reset();
+        }
 
-        // Chat widget
+        // ===== ADMIN: IMPORT NHIỀU HOA =====
+        function handleImport() {
+            const importTextEl = document.getElementById("importText");
+            const importPreviewEl = document.getElementById("importPreview");
+            const raw = importTextEl.value.trim();
+            if (!raw) return;
+
+            const lines = raw.split("\n").map((l) => l.trim()).filter(Boolean);
+            const newItems = [];
+
+            lines.forEach((line) => {
+                const parts = line.split("|").map((p) => p.trim());
+                if (parts.length < 3) return;
+                const [name, price, image, tag] = parts;
+                if (!name || !image) return;
+                newItems.push({
+                    id: Date.now().toString() + "_" + Math.random().toString(16).slice(2, 6),
+                    name,
+                    price: price || "",
+                    tag: tag || "",
+                    image,
+                    description: "",
+                    focus: []
+                });
+            });
+
+            if (!newItems.length) {
+                showToast("Không có dòng nào hợp lệ để import.");
+                return;
+            }
+
+            flowers = newItems.concat(flowers);
+            saveFlowersToStorage();
+            renderFlowers();
+            showFlowerDetail(newItems[0]);
+
+            if (importPreviewEl) {
+                const names = newItems.slice(0, 3).map((f) => f.name).join(", ");
+                importPreviewEl.innerHTML = `
+          <div class="import-summary">
+            <strong>Đã import ${newItems.length} mẫu:</strong>
+            <span>${names}${newItems.length > 3 ? "..." : ""}</span>
+          </div>
+        `;
+            }
+
+            showToast(`Đã import ${newItems.length} mẫu hoa.`);
+        }
+
+        // ===== ADMIN: DELETE HOA (CONFIRM TOAST) =====
+        function deleteFlower(id) {
+            const index = flowers.findIndex((f) => f.id === id);
+            if (index === -1) return;
+            const removed = flowers[index];
+
+            showConfirmToast(`Xóa mẫu "${removed.name}" khỏi bộ sưu tập?`, () => {
+                flowers.splice(index, 1);
+                saveFlowersToStorage();
+                renderFlowers();
+                showToast(`Đã xóa "${removed.name}".`, "danger");
+            });
+        }
+
+        // ===== CONTACT FORM: GỬI EMAIL =====
+        function handleContactSubmit(e) {
+            e.preventDefault();
+
+            const name = document.getElementById("contactName").value.trim();
+            const phone = document.getElementById("contactPhone").value.trim();
+            const date = document.getElementById("contactDate").value;
+            const time = document.getElementById("contactTime").value.trim();
+            const note = document.getElementById("contactNote").value.trim();
+
+            const email = "hoayeuthuong311@gmail.com"; // đổi nếu cần
+
+            const subject = encodeURIComponent("Khách mới từ landing page Hoa Yêu Thương");
+            const body = encodeURIComponent(
+                `Tên khách: ${name || "(chưa nhập)"}\n` +
+                `Số điện thoại: ${phone || "(chưa nhập)"}\n` +
+                `Ngày giao hoa: ${date || "(chưa nhập)"}\n` +
+                `Khung giờ mong muốn: ${time || "(chưa nhập)"}\n\n` +
+                `Mẫu hoa / tông màu mong muốn:\n${note || ""}\n\n` +
+                `Nguồn: Landing page Hoa Yêu Thương`
+            );
+
+            window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+            showToast("Đã mở email đặt hoa, vui lòng kiểm tra ứng dụng mail của bạn.");
+        }
+
+        // ===== CHAT WIDGET =====
         const chatToggleBtn = document.getElementById("chatToggle");
         const chatPanel = document.getElementById("chatPanel");
 
         function toggleChat(forceOpen) {
-            const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : !chatPanel.classList.contains("active");
+            const shouldOpen =
+                typeof forceOpen === "boolean" ? forceOpen : !chatPanel.classList.contains("active");
             if (shouldOpen) {
                 chatPanel.classList.add("active");
             } else {
@@ -1572,7 +2244,7 @@
 
         chatToggleBtn.addEventListener("click", () => toggleChat());
 
-        // Đóng modal bằng phím ESC
+        // ESC để đóng modal & chat
         document.addEventListener("keydown", (e) => {
             if (e.key === "Escape") {
                 closeLoginModal();
@@ -1580,19 +2252,31 @@
             }
         });
 
-        // Khởi tạo
+        // ===== INIT =====
         document.addEventListener("DOMContentLoaded", () => {
+            flowers = loadFlowersFromStorage();
+
             renderSliderDots();
             renderHeroSlide();
             renderFlowers();
 
-            // Auto slide
             setInterval(() => {
                 changeSlide(1);
             }, 7000);
+
+            // form admin
+            const flowerForm = document.getElementById("flowerForm");
+            if (flowerForm) {
+                flowerForm.addEventListener("submit", handleFlowerSubmit);
+            }
+
+            // contact form
+            const contactForm = document.getElementById("contactForm");
+            if (contactForm) {
+                contactForm.addEventListener("submit", handleContactSubmit);
+            }
         });
     </script>
-    
 </body>
 
 </html>
